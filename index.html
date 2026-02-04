@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ชุดเบิ้ล หาม</title>
+<style>
+body{
+    font-family: Tahoma, sans-serif;
+    background:#f2f2f2;
+    padding:20px;
+}
+.box{
+    max-width:700px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+input{
+    width:100%;
+    padding:10px;
+    font-size:18px;
+    text-align:center;
+}
+button{
+    margin-top:10px;
+    padding:10px;
+    width:100%;
+    font-size:16px;
+    cursor:pointer;
+}
+.result{
+    margin-top:20px;
+    font-size:18px;
+    color:red;
+    line-height:1.8;
+}
+.copy{
+    background:#3498db;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2 style="text-align:center;">ชุดเบิ้ล หาม</h2>
+
+    <input id="num"
+       placeholder="ใส่เลขตั้งแต่ 3 ตัวขึ้นไป เช่น 7041"
+       onkeydown="handleEnter(event)">
+
+    <button onclick="gen()">สร้างชุดเลข</button>
+
+    <div class="result">
+    <b>ชุดเบิ้ล หาม</b><br>
+    <span id="numbers"></span>
+</div>
+
+
+    <button class="copy" onclick="copyText()">📋 คัดลอกชุดเลข</button>
+</div>
+
+<script>
+function gen(){
+    const input = document.getElementById("num").value;
+    if(input.length < 3 || isNaN(input)){
+        alert("กรุณาใส่เลขอย่างน้อย 3 ตัว");
+        return;
+    }
+
+    let digits = [...new Set(input.split(""))];
+    let result = new Set();
+
+    for(let i=0;i<digits.length;i++){
+        for(let j=0;j<digits.length;j++){
+            if(i !== j){
+                let a = digits[i];
+                let b = digits[j];
+
+                result.add(a+a+b);
+                result.add(a+b+a);
+                result.add(b+a+a);
+            }
+        }
+    }
+
+    document.getElementById("numbers").innerText =
+    [...result].join(" ");
+}
+
+function copyText(){
+    const text = document.getElementById("numbers").innerText;
+    navigator.clipboard.writeText(text).then(()=>{
+        alert("คัดลอกเรียบร้อย");
+    });
+}
+
+
+function handleEnter(e){
+    if(e.key === "Enter"){
+        gen();
+    }
+}
+</script>
+
+</body>
+</html>
